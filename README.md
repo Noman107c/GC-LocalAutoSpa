@@ -1,4 +1,4 @@
-# Decent Detailers - Next.js
+# Local Auto Spa - Next.js
 
 A professional mobile car detailing service website built with Next.js, TypeScript, and Tailwind CSS.
 
