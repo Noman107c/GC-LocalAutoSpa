@@ -16,7 +16,7 @@ const ServicesSection = () => {
         "Premium wax or sealant application",
         "We bring all supplies and equipment",
       ],
-      price: "$99",
+      price: "$169",
       link: "/services/car-detailing",
     },
     {

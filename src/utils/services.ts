@@ -526,6 +526,8 @@ export const additionalServices = [
   { id: "pet_hair", name: "Pet Hair Removal", price: 40 },
   { id: "engine_cleaning", name: "Engine Cleaning", price: 70 },
   { id: "headlight_restore", name: "Headlight Restoration", price: 60 },
+    { id: "paint_correction", name: "Paint Correction", price: 179 },
+
 ];
 
 // ---------------- Time Slots ----------------

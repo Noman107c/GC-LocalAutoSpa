@@ -9,24 +9,33 @@ import Image from "next/image";
 
 const packages = [
   {
-    title: "Basic Ceramic Coating",
-    price: "$200",
+    title: "Ceramic Coating (1 Year)",
+    price: 379,
     features: [
       "Hand wash & clay bar",
       "Apply 1 layer ceramic coating",
       "Protection for 1 year",
     ],
-    more: [],
   },
   {
-    title: "Advanced Ceramic Coating",
-    price: "$350",
+    title: "Ceramic Coating (5 Years)",
+    price: 579,
     features: [
       "Hand wash & clay bar",
       "Apply 2 layers ceramic coating",
-      "Protection for 3 years",
+      "Enhanced gloss & hydrophobic protection",
+      "Protection for 5 years",
     ],
-    more: [],
+  },
+  {
+    title: "Ceramic Coating (10 Years)",
+    price: 779,
+    features: [
+      "Hand wash & clay bar",
+      "Apply 3 layers ceramic coating",
+      "Maximum gloss & durability",
+      "Protection for 10 years",
+    ],
   },
 ];
 
@@ -145,30 +154,21 @@ const CeramicCoating = () => {
                   </div>
                 </div>
 
-                <div className="mt-6 flex flex-col gap-3">
-                  {pkg.features.length > 3 && (
-                    <button
-                      onClick={() => toggleCard(index)}
-                      className="flex items-center justify-center w-full bg-black text-white py-2 px-4 rounded-lg hover:bg-gray-800 transition"
-                    >
-                      {isExpanded ? (
-                        <>
-                          Show Less <ChevronUp className="ml-2 h-4 w-4" />
-                        </>
-                      ) : (
-                        <>
-                          Show More <ChevronDown className="ml-2 h-4 w-4" />
-                        </>
-                      )}
-                    </button>
-                  )}
-
-                  <Link href="/booking" className="w-full">
-                    <Button className="w-full bg-black hover:bg-gray-500 text-white">
-                      Book Now
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
-                  </Link>
+                <div className="mt-6">
+                  <button
+                    onClick={() => toggleCard(index)}
+                    className="flex items-center justify-center w-full bg-black text-white py-2 px-4 rounded-lg hover:bg-gray-800 transition"
+                  >
+                    {isExpanded ? (
+                      <>
+                        Show Less <ChevronUp className="ml-2 h-4 w-4" />
+                      </>
+                    ) : (
+                      <>
+                        Show More <ChevronDown className="ml-2 h-4 w-4" />
+                      </>
+                    )}
+                  </button>
                 </div>
               </motion.div>
             );

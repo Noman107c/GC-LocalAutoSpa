@@ -7,27 +7,29 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 
-// ✅ Window Tinting Packages (Luxury Removed)
+// ✅ Window Tinting Packages (Updated according to services.ts)
 const packages = [
   {
-    title: "Standard Window Tinting",
+    title: "Centurion Tint",
     price: "$120",
     features: [
-      "Tint all windows with standard film",
-      "UV protection",
-      "3-year warranty",
+      "Tint for sides each window - $69",
+      "Tint for rear windshield - $99",
+      "Tint for front windshield - $155",
+      "Tint for brow - $60",
+      "Tint for roof window - $79",
     ],
-    more: [],
   },
   {
-    title: "Premium Window Tinting",
+    title: "Ceramic Centurion Tint",
     price: "$180",
     features: [
-      "Tint all windows with premium film",
-      "UV + Heat protection",
-      "5-year warranty",
+      "Ceramic tint for sides each window - $89",
+      "Ceramic tint for rear windshield - $119",
+      "Ceramic tint for front windshield - $200",
+      "Ceramic tint for brow - $79",
+      "Ceramic tint for roof - $99",
     ],
-    more: [],
   },
 ];
 
@@ -75,12 +77,7 @@ const WindowTinting = () => {
                 </div>
               </div>
 
-              <Link href="/booking?service=window-tinting">
-                <Button className="bg-gray-500 hover:bg-black text-white group">
-                  Book Window Tinting Now
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Button>
-              </Link>
+   
             </motion.div>
 
             {/* Hero Image */}
@@ -166,12 +163,6 @@ const WindowTinting = () => {
                     </button>
                   )}
 
-                  <Link href="/booking?service=window-tinting" className="w-full">
-                    <Button className="w-full bg-black hover:bg-gray-500 text-white">
-                      Book Now
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
-                  </Link>
                 </div>
               </motion.div>
             );

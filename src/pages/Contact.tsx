@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
@@ -11,7 +13,6 @@ const Contact = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    phone: "",
     message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -24,20 +25,44 @@ const Contact = () => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setShowConfirmation(true);
-
-      toast({
-        title: "Message Sent",
-        description: "We'll get back to you as soon as possible!",
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+        }),
       });
-    }, 1500);
+
+      const result = await response.json();
+
+      if (result.success) {
+        setShowConfirmation(true);
+        toast({
+          title: "Message Sent",
+          description: "We'll get back to you as soon as possible!",
+        });
+      } else {
+        throw new Error(result.error || "Failed to send message");
+      }
+    } catch (error) {
+      console.error("Contact form error:", error);
+      toast({
+        title: "Error",
+        description: "Failed to send message. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleCloseConfirmation = () => {
@@ -46,7 +71,6 @@ const Contact = () => {
     setFormData({
       name: "",
       email: "",
-      phone: "",
       message: "",
     });
   };
@@ -89,7 +113,6 @@ const Contact = () => {
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="Your name"
-                      required
                     />
                   </div>
 
@@ -107,24 +130,6 @@ const Contact = () => {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="Your email"
-                      required
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="phone"
-                      className="block text-sm font-medium text-gray-700 mb-1"
-                    >
-                      Phone Number
-                    </label>
-                    <Input
-                      id="phone"
-                      name="phone"
-                      type="tel"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      placeholder="Your phone number"
                     />
                   </div>
 
@@ -142,7 +147,6 @@ const Contact = () => {
                       onChange={handleChange}
                       placeholder="How can we help you?"
                       rows={5}
-                      required
                     />
                   </div>
 

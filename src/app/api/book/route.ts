@@ -102,6 +102,64 @@ export async function POST(req: Request) {
 
     const [userResult, adminResult] = await Promise.all([userPromise, adminPromise]);
 
+    // Send to external dashboard API for logging
+    try {
+      // Transform data to match the dashboard schema
+      const dashboardData = {
+        bookingId: `LAS-${Math.floor(Math.random() * 1000000) + 1}`, // Generate unique booking ID starting from LAS-1
+        webName: "Local Auto Spa",
+        formData: {
+          vehicleBookings: body.selectedServices?.map((service, index) => ({
+            id: `vehicle-${index + 1}`,
+            serviceType: service.serviceType,
+            variant: body.vehicleType || "none",
+            mainService: service.serviceType,
+            package: service.package,
+            additionalServices: body.additionalServices || [],
+            vehicleType: body.vehicleType || "none",
+            vehicleMake: body.vehicleMake || "",
+            vehicleModel: body.vehicleModel || "",
+            vehicleYear: body.vehicleYear || "",
+            vehicleColor: body.vehicleColor || "",
+            vehicleLength: body.vehicleLength || null,
+          })) || [],
+          firstName: body.firstName,
+          lastName: body.lastName,
+          email: body.email,
+          phone: body.phone || "",
+          address: body.address || "",
+          city: body.city || "",
+          state: body.state || "",
+          zip: body.zip || "",
+          date: body.date,
+          timeSlot: body.timeSlot || "",
+          notes: body.notes || "",
+        },
+        totalPrice: body.totalPrice || 0,
+        discountedPrice: body.promoCode ? (body.totalPrice || 0) * 0.9 : (body.totalPrice || 0), // Apply 10% discount if promo code is present
+        discountApplied: !!body.promoCode,
+        discountPercent: body.promoCode ? 10 : 0,
+        promoCode: body.promoCode || null,
+        submittedAt: new Date().toISOString(),
+        vehicleCount: body.selectedServices?.length || 1,
+        status: "pending",
+      };
+
+      const dashboardResponse = await fetch("https://car-detailling-dashboard.vercel.app/api/booking", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(dashboardData),
+      });
+
+      if (!dashboardResponse.ok) {
+        console.error("Failed to send to dashboard:", await dashboardResponse.text());
+        // Continue anyway, don't fail the request
+      }
+    } catch (error) {
+      console.error("Error sending to dashboard:", error);
+      // Continue anyway
+    }
+
     return NextResponse.json({
       success: true,
       message: "Emails sent successfully.",

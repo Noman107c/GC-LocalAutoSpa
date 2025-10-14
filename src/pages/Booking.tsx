@@ -823,9 +823,9 @@ const Booking = () => {
                     </div>
 
                     {/* Date & Time */}
-                    <div className="flex flex-col md:flex-row md:space-x-4 space-y-4 md:space-y-0">
+                    <div className="grid md:grid-cols-2 gap-4">
                       {/* Calendar */}
-                      <div className="flex-1">
+                      <div>
                         <Popover open={openCalendar} onOpenChange={setOpenCalendar}>
                           <PopoverTrigger asChild>
                             <Button
@@ -873,6 +873,7 @@ const Booking = () => {
                     {/* Notes */}
                     <Textarea
                       name="notes"
+                      
                       placeholder="Any special instructions?"
                       value={formData.notes}
                       onChange={handleInputChange}
